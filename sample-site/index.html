@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phoenix Sample App</title>
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background-color: #1e293b;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 2.5rem;
+      text-align: center;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
+      max-width: 480px;
+    }
+    h1 {
+      margin-top: 0;
+      color: #c084fc;
+    }
+    button {
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    pre {
+      background-color: #090d16;
+      padding: 1rem;
+      border-radius: 6px;
+      font-family: monospace;
+      text-align: left;
+      margin-top: 1.5rem;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🔥 Phoenix Atomic Site</h1>
+    <p>This static HTML page was built inside an isolated Docker container and deployed atomically via Project Phoenix.</p>
+    
+    <button id="btn-fetch">Fetch Serverless Function</button>
+    <pre id="result">Click button to invoke function...</pre>
+  </div>
+
+  <script>
+    document.getElementById('btn-fetch').addEventListener('click', async () => {
+      const resEl = document.getElementById('result');
+      resEl.textContent = 'Calling serverless function...';
+      try {
+        const response = await fetch('/_phoenix/fn/hello?name=PhoenixMaster');
+        const data = await response.json();
+        resEl.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        resEl.textContent = 'Error: ' + err.message;
+      }
+    });
+  </script>
+</body>
+</html>

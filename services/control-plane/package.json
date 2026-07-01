@@ -1,0 +1,20 @@
+{
+  "name": "phoenix-control-plane",
+  "version": "1.0.0",
+  "description": "Control plane and edge proxy for Project Phoenix",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "mime-types": "^2.1.35",
+    "simple-git": "^3.24.0",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

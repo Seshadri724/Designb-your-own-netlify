@@ -1,0 +1,4 @@
+# Project Phoenix site build settings
+[build]
+  command = "node build.js"
+  publish = "dist"

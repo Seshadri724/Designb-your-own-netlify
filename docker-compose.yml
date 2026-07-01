@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  phoenix-server:
+    build:
+      context: ./services/control-plane
+      dockerfile: Dockerfile
+    container_name: phoenix-server
+    environment:
+      - PORT_API=3000
+      - PORT_PROXY=8080
+      - NODE_ENV=production
+    volumes:
+      - ./storage:/app/storage
+      # Mount host docker socket to run containerized builds inside control plane
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "3000:3000"
+      - "8080:8080"
+    restart: always
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: phoenix-caddy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - phoenix-server
+    restart: always
+
+volumes:
+  caddy_data:
+  caddy_config:

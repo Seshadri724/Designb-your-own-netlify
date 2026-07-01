@@ -1,0 +1,27 @@
+# Project Phoenix Caddyfile
+# Handles routing, local HTTPS, and dynamic custom domains TLS
+
+# Admin panel & REST API
+phoenix.local, localhost:3000 {
+    reverse_proxy phoenix-server:3000
+}
+
+# Edge Proxy: Wildcards and custom domains
+*.phoenix.local, http://localhost:8080 {
+    reverse_proxy phoenix-server:8080
+}
+
+# Dynamic Custom Domains TLS (on-demand Let's Encrypt / Local CA)
+# Caddy checks with control plane before issuing certificate
+:443 {
+    tls {
+        on_demand
+    }
+    
+    # Ask the API if the domain is registered in the database
+    on_demand_tls {
+        ask http://phoenix-server:3000/api/domains/check
+    }
+
+    reverse_proxy phoenix-server:8080
+}

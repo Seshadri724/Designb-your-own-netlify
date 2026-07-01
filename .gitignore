@@ -1,0 +1,23 @@
+# Logs and databases
+*.log
+storage/
+
+# Node dependencies
+node_modules/
+services/control-plane/node_modules/
+dashboard/node_modules/
+
+# Production builds
+dashboard/dist/
+sample-site/dist/
+
+# Local environment secret variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Operating System files
+.DS_Store
+Thumbs.db
